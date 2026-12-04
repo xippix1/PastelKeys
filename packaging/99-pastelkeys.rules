@@ -1,0 +1,7 @@
+# Grant the active local session user access to /dev/uinput so PastelKeys can
+# create its virtual keyboard. This is an ACL (uaccess), not a world-writable
+# device and not a permanent group membership.
+#
+# Install to: /usr/lib/udev/rules.d/99-pastelkeys.rules
+# Then:       sudo udevadm control --reload-rules && sudo udevadm trigger
+SUBSYSTEM=="misc", KERNEL=="uinput", TAG+="uaccess", OPTIONS+="static_node=uinput"

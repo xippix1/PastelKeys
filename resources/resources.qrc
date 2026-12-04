@@ -1,0 +1,14 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/">
+        <file>icons/pastelkeys.svg</file>
+        <file>icons/hicolor/16x16/apps/pastelkeys.png</file>
+        <file>icons/hicolor/22x22/apps/pastelkeys.png</file>
+        <file>icons/hicolor/24x24/apps/pastelkeys.png</file>
+        <file>icons/hicolor/32x32/apps/pastelkeys.png</file>
+        <file>icons/hicolor/48x48/apps/pastelkeys.png</file>
+        <file>icons/hicolor/64x64/apps/pastelkeys.png</file>
+        <file>icons/hicolor/128x128/apps/pastelkeys.png</file>
+        <file>icons/hicolor/256x256/apps/pastelkeys.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=PastelKeys
+GenericName=On-screen Keyboard
+Comment=Floating pastel on-screen keyboard for Wayland
+Exec=pastelkeys
+Icon=pastelkeys
+Terminal=false
+Categories=Utility;Accessibility;
+Keywords=keyboard;on-screen;accessibility;pastel;
+StartupNotify=false
+X-KDE-StartupNotify=false

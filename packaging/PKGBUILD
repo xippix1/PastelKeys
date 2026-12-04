@@ -1,0 +1,48 @@
+# Maintainer: PastelKeys maintainers
+pkgname=pastelkeys-git
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Floating pastel on-screen keyboard for KDE Plasma 6 on Wayland"
+arch=('x86_64')
+url="https://github.com/xippix1/PastelKeys"
+license=('MIT')
+depends=(
+    'qt6-base'
+    'layer-shell-qt'
+    'kstatusnotifieritem'
+    'kdbusaddons'
+    'kguiaddons'
+)
+makedepends=('cmake' 'ninja')
+provides=('pastelkeys')
+conflicts=('pastelkeys')
+source=("git+${url}.git")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd PastelKeys
+    printf '%s' "$(git rev-list --count HEAD).$(git rev-parse --short HEAD)"
+}
+
+build() {
+    cmake -S PastelKeys -B build \
+        -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build
+}
+
+check() {
+    ctest --test-dir build --output-on-failure
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 PastelKeys/packaging/modules-load.d/uinput.conf \
+        "$pkgdir/usr/lib/modules-load.d/uinput.conf"
+    install -Dm644 PastelKeys/packaging/99-pastelkeys.rules \
+        "$pkgdir/usr/lib/udev/rules.d/99-pastelkeys.rules"
+    install -Dm644 PastelKeys/LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

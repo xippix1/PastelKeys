@@ -1,0 +1,25 @@
+# Build outputs
+build/
+build-*/
+cmake-build-*/
+compile_commands.json
+CMakeUserPresets.json
+
+# Packaging
+packaging/pkg/
+packaging/src/
+*.pkg.tar.*
+*.tar.*
+*.zip
+
+# Editors / OS
+.cache/
+.clangd/
+.vscode/
+.idea/
+*.swp
+*.user
+.DS_Store
+
+# Local studio memory (not part of the public application)
+.opencode/
