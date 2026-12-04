@@ -10,10 +10,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 - Floating LayerShellQt keyboard that does not steal keyboard focus.
 - Virtual-keyboard injection through `/dev/uinput`.
-- Letters, numbers and symbols layers with aligned 12.5-unit rows.
+- Classic five-row QWERTY layout with an always-visible number row and aligned 15-unit rows.
+- Secondary special-character layout with `~`, backtick, `|`, currency, math and comparison symbols, reached with `Sym`/`ABC`.
 - Sticky Shift, Ctrl, Alt and Super modifiers with one-shot/latched states.
-- Caps Lock with Shift/Caps XOR letter behaviour.
-- `Esc` key on the symbols layer.
+- Caps Lock with Shift/Caps XOR letter behaviour and a distinct dusty-blue active style.
+- `Esc` on the top-left of the classic layout.
 - Unicode clipboard-paste fallback with clipboard restore.
 - Tray menu: theme, size presets, move to screen, autostart, paste chord,
   reset modifiers, reset position and about.

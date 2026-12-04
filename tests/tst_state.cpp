@@ -14,14 +14,14 @@ private slots:
     void latchedPersistsUntilTapped();
     void capsIsIndependent();
     void shiftCapsXor();
-    void layerChangeResetsModifiersKeepsCaps();
+    void layerToggleResetsModifiersKeepsCaps();
     void resetModifiers();
     void setters();
 };
 
 void StateTest::defaults() {
     KeyboardState s;
-    QCOMPARE(s.layer(), Layer::Letters);
+    QCOMPARE(s.layer(), Layer::Classic);
     QCOMPARE(s.shift(), ModifierState::Off);
     QCOMPARE(s.ctrl(), ModifierState::Off);
     QCOMPARE(s.alt(), ModifierState::Off);
@@ -104,7 +104,7 @@ void StateTest::shiftCapsXor() {
     QVERIFY(s.lettersUpper());  // caps off, shift on
 }
 
-void StateTest::layerChangeResetsModifiersKeepsCaps() {
+void StateTest::layerToggleResetsModifiersKeepsCaps() {
     KeyboardState s;
     s.tapCaps();
     s.tapShift();
@@ -113,16 +113,15 @@ void StateTest::layerChangeResetsModifiersKeepsCaps() {
     s.tapAlt();
     s.tapSuper();
     s.nextLayer();
-    QCOMPARE(s.layer(), Layer::Numbers);
+    QCOMPARE(s.layer(), Layer::Symbols);
     QCOMPARE(s.shift(), ModifierState::Off);
     QCOMPARE(s.ctrl(), ModifierState::Off);
     QCOMPARE(s.alt(), ModifierState::Off);
     QCOMPARE(s.super(), ModifierState::Off);
     QVERIFY(s.caps());
     s.nextLayer();
-    QCOMPARE(s.layer(), Layer::Symbols);
-    s.nextLayer();
-    QCOMPARE(s.layer(), Layer::Letters);
+    QCOMPARE(s.layer(), Layer::Classic);
+    QVERIFY(s.caps());
 }
 
 void StateTest::resetModifiers() {

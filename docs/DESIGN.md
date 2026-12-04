@@ -90,58 +90,51 @@ Space uses `KeyFace` with a centered rounded "pill" legend, not the word SPACE.
 
 ## 6. Layouts
 
-Three layers: **LETTERS** (default), **NUMBERS**, **SYMBOLS**. The left key on
-the bottom row cycles `123` → `#+=` → `ABC`. Layer change resets every sticky
-modifier (Shift/Ctrl/Alt/Super) but preserves Caps Lock.
+Two five-row layouts share the same left/right control columns and 15-unit row
+width. The **Sym** key opens the special-character layout; **ABC** returns to
+the classic layout. Switching layouts clears sticky modifiers and preserves Caps.
 
-Each row is a list of `(id, label, units, kind)`; the renderer distributes the
-remaining width after fixed gaps. Rows are horizontally centred.
+Every row totals **15.0 u**, so the left and right edges stay aligned at every
+window size. Each row is a list of `(id, label, units, kind)`; the renderer
+distributes the remaining width after fixed gaps.
 
-### LETTERS (lower / upper)
+### Classic QWERTY
 
-Every row totals **12.5 u**, so the grid stays aligned at every window size.
-
+```text
+Row 1:  Esc  1 2 3 4 5 6 7 8 9 0 - =          ⌫(2.0)
+Row 2:  ⇥(1.5) q w e r t y u i o p [ ]        \(1.5)
+Row 3:  ⇪(1.75) a s d f g h j k l ; '         ↵(2.25)
+Row 4:  ⇧(2.25) z x c v b n m , . /           ⇧(2.75)
+Row 5:  Ctrl(1.25) Super(1.25) Alt(1.25) [ space 5.0 ]
+        Alt(1.25) Super(1.25) Ctrl(1.25) Sym(1.25) ⌄(1.25)
 ```
-Row 1:  q  w  e  r  t  y  u  i  o  p              ⌫(1.5)
-Row 2:    a  s  d  f  g  h  j  k  l  ;  '          (centred)
-Row 3:  ⇧(1.75)  z  x  c  v  b  n  m  ,  .  ⇧(1.75)
-Row 4:  123(1.25) ⇥(1.25) ⇪(1.25) Ctrl(1.0) Alt(1.0) Super(1.0)
-        [ space 3.0 ]  ↵(1.75)  ⌄(1.0)
+
+### Special characters
+
+```text
+Row 1:  Esc  ~ ` | • √ π ÷ × € £ ^ °          ⌫(2.0)
+Row 2:  ⇥(1.5) = + % © ® ✓ ¢ § µ ¶ ¥ \ /(1.0)
+Row 3:  ⇪(1.75) { } < > ≤ ≥ ≠ ≈ [ ] ?         ↵(2.25)
+Row 4:  ⇧(2.25) ; : ' " , . ! @ # $           ⇧(2.75)
+Row 5:  Ctrl(1.25) Super(1.25) Alt(1.25) [ space 5.0 ]
+        Alt(1.25) Super(1.25) Ctrl(1.25) ABC(1.25) ⌄(1.25)
 ```
 
-- Letters: `qwertyuiop` / `asdfghjkl` / `zxcvbnm`.
+- Left column: `Esc`, `Tab`, `Caps`, `Shift`, `Ctrl`.
+- Right side: `Backspace` on the top row and `Enter` at the end of the home row.
 - `⇧` Shift (sage modifier; toggled/one-shot shown in terracotta).
 - `⇪` Caps Lock (separate dusty-blue cap; active state uses a filled lock
   badge, so it cannot be mistaken for Shift's terracotta one-shot underline or
   latched dot).
 - `Ctrl`, `Alt`, `Super` are sticky modifiers with the same
-  Off → OneShot → Latched → Off cycle as Shift.
+  Off → OneShot → Latched → Off cycle as Shift. Super is the
+  Windows/Logo/Command key.
 - `⌫` Backspace (sage), `↵` Enter (rose), `⇥` Tab (sage), `⌄` Hide.
-- Uppercase letters show `QWERTY...` and the Shift key is highlighted.
-
-### NUMBERS
-
-```
-Row 1:  1 2 3 4 5 6 7 8 9 0                    ⌫(1.5)
-Row 2:    - / : ; ( ) $ & @ "                   (centred)
-Row 3:  ⇧(1.75)  .  ,  ?  !  '  [ ] { }  ⇧(1.75)
-Row 4:  #+=(1.25) ⇥(1.25) ⇪(1.25) Ctrl(1.0) Alt(1.0) Super(1.0)
-        [ space 3.0 ]  ↵(1.75)  ⌄(1.0)
-```
-
-### SYMBOLS
-
-```
-Row 1:  ~ ` | • √ π ÷ × € £                    ⌫(1.5)
-Row 2:    Esc  ^ ° = + % © ® ✓ ¢                (centred)
-Row 3:  ⇧(1.75)  { } \  < > ≤ ≥ ≠ ≈         ⇧(1.75)
-Row 4:  ABC(1.25) ⇥(1.25) ⇪(1.25) Ctrl(1.0) Alt(1.0) Super(1.0)
-        [ space 3.0 ]  ↵(1.75)  ⌄(1.0)
-```
-
-Symbols that are not representable as ASCII evdev keys (`• √ π ÷ × € £ © ® ✓ ¢
-≤ ≥ ≠ ≈`) are routed through the Unicode clipboard fallback. The visible label
-is the exact character to be produced. `Esc` is available on the Symbols layer.
+- Uppercase letters show `QWERTY...` and both Shift keys are highlighted.
+- Classic shifted forms: `! @ # $ % ^ & * ( ) _ + { } | : " < > ?`.
+- Special layout adds `~`, backtick, `|`, `• √ π ÷ × € £ ^ ° © ® ✓ ¢ § µ ¶ ¥`
+  and comparisons `≤ ≥ ≠ ≈`. Characters without an evdev mapping use the
+  clipboard paste fallback.
 
 ## 7. Modifier semantics (must match exactly)
 
@@ -161,8 +154,8 @@ is the exact character to be produced. `Esc` is available on the Symbols layer.
 - **Shortcuts**: sticky Ctrl/Alt/Super apply to the next character, so
   `Ctrl` + `c` sends Ctrl+C; `Ctrl` + `Shift` + `t` sends Ctrl+Shift+T. They
   also apply to Space, Enter, Tab, Backspace and Esc.
-- Layer change resets every sticky modifier but preserves Caps. Hiding the
-  keyboard and the tray "Reset modifiers" action also clear all sticky state.
+- Switching layouts, hiding the keyboard, and the tray "Reset modifiers"
+  action clear every sticky modifier while preserving Caps.
 - Control keys (Space, Enter, Tab, Backspace, Esc) consume a `OneShot`
   modifier without producing shifted text.
 

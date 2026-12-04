@@ -2,13 +2,13 @@
 
 namespace pastelkeys {
 
-enum class Layer { Letters, Numbers, Symbols };
-
 // Shared state machine for every sticky modifier. One tap makes the modifier
 // apply to the next key; a second tap latches it; a third tap turns it off.
 enum class ModifierState { Off, OneShot, Latched };
 
 enum class Modifier { Shift, Ctrl, Alt, Super };
+
+enum class Layer { Classic, Symbols };
 
 // Pure keyboard modifier/layer state machine. No Qt GUI dependencies, which
 // keeps it cheap to unit-test and safe to use from the UI thread.
@@ -60,15 +60,11 @@ public:
 
     void tapCaps() { caps_ = !caps_; }
 
-    // Layer cycle: Letters -> Numbers -> Symbols -> Letters. Any sticky
-    // modifier is cleared so a layer switch cannot leave Ctrl/Alt/Super latched
-    // by accident; Caps is a persistent lock and is preserved.
+    // Toggle between the classic QWERTY layout and the special-character
+    // layout. Switching layouts clears sticky modifiers so they cannot leak
+    // into the next layout; Caps is a persistent lock and is preserved.
     void nextLayer() {
-        switch (layer_) {
-        case Layer::Letters: layer_ = Layer::Numbers; break;
-        case Layer::Numbers: layer_ = Layer::Symbols; break;
-        case Layer::Symbols: layer_ = Layer::Letters; break;
-        }
+        layer_ = layer_ == Layer::Classic ? Layer::Symbols : Layer::Classic;
         resetModifiers();
     }
 
@@ -89,10 +85,10 @@ public:
         super_ = ModifierState::Off;
     }
 
-    void setLayer(Layer l) { layer_ = l; }
     void setModifier(Modifier modifier, ModifierState state) {
         stateFor(modifier) = state;
     }
+    void setLayer(Layer l) { layer_ = l; }
     void setShift(ModifierState s) { shift_ = s; }
     void setCaps(bool on) { caps_ = on; }
 
@@ -112,7 +108,7 @@ private:
         return shift_;
     }
 
-    Layer layer_ = Layer::Letters;
+    Layer layer_ = Layer::Classic;
     ModifierState shift_ = ModifierState::Off;
     ModifierState ctrl_ = ModifierState::Off;
     ModifierState alt_ = ModifierState::Off;

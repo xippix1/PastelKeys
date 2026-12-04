@@ -26,7 +26,7 @@ KeyButton::KeyButton(const KeyDef& def, const Theme& theme, QWidget* parent)
         break;
     case KeyType::Space:     setAccessibleName(QStringLiteral("Space")); break;
     case KeyType::Hide:      setAccessibleName(QStringLiteral("Hide keyboard")); break;
-    case KeyType::LayerNext: setAccessibleName(QStringLiteral("Switch layer")); break;
+    case KeyType::LayerNext: setAccessibleName(QStringLiteral("Switch layout")); break;
     case KeyType::Shift:     setAccessibleName(QStringLiteral("Shift")); break;
     case KeyType::Ctrl:      setAccessibleName(QStringLiteral("Control")); break;
     case KeyType::Alt:       setAccessibleName(QStringLiteral("Alt")); break;

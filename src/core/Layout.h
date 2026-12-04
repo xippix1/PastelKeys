@@ -19,7 +19,7 @@ enum class KeyType {
     Alt,
     Super,
     Caps,
-    LayerNext, // 123 / #+= / ABC
+    LayerNext, // toggle Classic <-> Symbols
     Hide,
     Spacer     // invisible layout filler
 };
@@ -38,7 +38,7 @@ struct KeyDef {
 
 namespace layout {
 
-// Rows of key definitions for the requested layer.
+// Rows of key definitions for the requested layout.
 const QVector<QVector<KeyDef>>& rows(Layer layer);
 
 // Total unit width of a layer's first row (for sizing math / tests).

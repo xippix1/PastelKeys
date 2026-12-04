@@ -146,12 +146,8 @@ QString KeyboardWindow::labelFor(const KeyDef& def) const {
     case KeyType::Hide:      return QStringLiteral("\u2304");
     case KeyType::Space:     return QString();
     case KeyType::LayerNext:
-        switch (state_.layer()) {
-        case Layer::Letters: return QStringLiteral("123");
-        case Layer::Numbers: return QStringLiteral("#+=");
-        case Layer::Symbols: return QStringLiteral("ABC");
-        }
-        return QStringLiteral("123");
+        return state_.layer() == Layer::Classic ? QStringLiteral("Sym")
+                                                : QStringLiteral("ABC");
     case KeyType::Spacer:
         break;
     }
@@ -182,7 +178,7 @@ void KeyboardWindow::refreshVisuals() {
             latched = state_.super() == ModifierState::Latched;
             break;
         case KeyType::Caps:      active = state_.caps(); break;
-        case KeyType::LayerNext: active = state_.layer() != Layer::Letters; break;
+        case KeyType::LayerNext: active = state_.layer() == Layer::Symbols; break;
         default: break;
         }
         b->setActive(active, latched);

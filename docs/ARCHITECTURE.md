@@ -445,16 +445,19 @@ private:
 ### 6.2 Keyboard state
 
 ```cpp
-// keyboard/KeyAction.h
-enum class KeyActionType { Character, Modifier, Backspace, Enter, Tab, Space,
-                           ArrowLeft, ArrowRight, ArrowUp, ArrowDown,
-                           SwitchLayer, CapsLock, Shift, HideWindow };
-enum class KeyboardLayer { Letters, Symbols, Symbols2 }; // extensible
-struct KeyAction {
-    KeyActionType type;
-    QString text;             // for Character; canonical unshifted label/data
-    KeyboardLayer targetLayer = KeyboardLayer::Letters;
-    int qtKey = 0;            // optional Qt::Key hint
+// core/Layout.h
+enum class KeyType { Char, Backspace, Enter, Tab, Space, Escape,
+                     Shift, Ctrl, Alt, Super, Caps, Hide, Spacer };
+struct KeyDef {
+    QString id;
+    QString label;
+    double units;
+    KeyType type;
+    QString base;
+    QString shifted;
+    bool isLetter;
+    bool isModifier;
+    bool isEnter;
 };
 ```
 
@@ -465,7 +468,6 @@ public:
     enum class ModifierState { Off, OneShot, Latched };
     enum class Modifier { Shift, Ctrl, Alt, Super };
 
-    Layer layer() const;
     ModifierState shift() const;
     ModifierState ctrl() const;
     ModifierState alt() const;
@@ -481,10 +483,8 @@ public:
     void tapModifier(Modifier);
     void tapShift(); void tapCtrl(); void tapAlt(); void tapSuper();
     void tapCaps();
-    void nextLayer();                // resets all sticky modifiers
     void consumeOneShot();           // called after a key press
     void resetModifiers();
-    void setLayer(Layer);
     void setModifier(Modifier, ModifierState);
     void setCaps(bool);
 };
@@ -547,15 +547,21 @@ All four modifiers share one state machine:
   badge keep the two states readable even in monochrome or with color-vision
   deficiencies.
 
-### Symbol layers
+### Classic and special-character layouts
 
-- `Letters` (default): QWERTY letters, number row, basic punctuation, Shift,
-  Backspace, Enter, Tab, Space, Ctrl/Alt/Super, layer switch.
-- `Numbers` (`123`): digits and arithmetic/symbol row.
-- `Symbols` (`#+=`): extended symbols, with `Esc` on the second row.
-- Each layer's bottom row cycles `123` -> `#+=` -> `ABC`.
-- Layer changes reset sticky modifiers so a latched Ctrl/Super cannot leak into
-  the next layer.
+- Two five-row layouts share the same 15-unit row width and control columns.
+- Classic: numbers on top, QWERTY below. Left column is `Esc`, `Tab`, `Caps`,
+  `Shift`, `Ctrl`; the top row ends in `Backspace` and the home row ends in
+  `Enter`.
+- Symbols: reached with the `Sym` key and returned from with `ABC`. It exposes
+  `~`, backtick, `|`, `• √ π ÷ × € £ ^ ° © ® ✓ ¢ § µ ¶ ¥` and comparison
+  symbols `≤ ≥ ≠ ≈`, keeping Backspace, Enter, Tab, Esc, Caps and modifiers
+  available.
+- Shifted classic forms cover `! @ # $ % ^ & * ( ) _ + { } | : " < > ?`.
+- The two control clusters mirror a physical keyboard: Ctrl/Super/Alt on the
+  left, Alt/Super/Ctrl on the right, with Space between, then layout switch and
+  Hide at the far right.
+- Switching layouts resets sticky modifiers and preserves Caps.
 
 ### Interaction rules
 
@@ -567,7 +573,7 @@ All four modifiers share one state machine:
 | Ctrl/Alt/Super tap | own cycle | own cycle | own cycle | unchanged |
 | Caps tap | unchanged | unchanged | unchanged | toggle |
 | Backspace/Enter/Space/Tab/Esc | action, consume one-shots | action, consume | action, keep latched | unchanged |
-| Layer switch | switches, reset modifiers | switches, reset modifiers | switches, reset modifiers | preserved |
+| Layout switch | switches, reset modifiers | switches, reset modifiers | switches, reset modifiers | preserved |
 | Hide keyboard | reset modifiers | reset modifiers | reset modifiers | preserved |
 
 ## 8. Input injection details

@@ -63,32 +63,38 @@ focused surface.
 `Qt::WindowDoesNotAcceptFocus`, and `WA_ShowWithoutActivating`. Must be proven by
 spike T-01 before implementation (G1).
 
-### FR-3 — Key set and layers (M)
+### FR-3 — Classic keyboard layout (M)
 
-The keyboard provides QWERTY letters, a number row, punctuation, a symbols
-layer, and the named editing/navigation keys.
+The keyboard provides a classic five-row QWERTY layout: a number row on top,
+letters below, a left-hand control column, and Backspace/Enter on the right. A
+second five-row layout exposes special characters and is reached from the Sym
+key; ABC returns to the classic layout.
 
 - **AC-3.1** *Given* a focused text field, *when* each of `A–Z` is tapped, *then*
   the corresponding lowercase letter is inserted.
-- **AC-3.2** *Given* the number row, *when* `0–9`, `-`, `=` are tapped
+- **AC-3.2** *Given* the top row, *when* `0–9`, `-`, `=` are tapped
   (unshifted), *then* those characters are inserted.
-- **AC-3.3** *Given* the main layer, *when* each punctuation key
-  `` ` ``, `,`, `.`, `/`, `;`, `'`, `[`, `]`, `\` is tapped, *then* the
-  corresponding character is inserted.
-- **AC-3.4** *Given* the main layer with Shift active (OneShot or Latched),
-  *when* the punctuation and number keys are tapped, *then* the shifted forms are
-  inserted: `~ ! @ # $ % ^ & * ( ) _ + { } | : " < > ?`.
-- **AC-3.5** *Given* the symbols layer, *when* it is opened via `?123`, *then*
-  every symbol in AC-3.3/AC-3.4 is reachable, and the `ABC` key returns to the
-  main layer.
-- **AC-3.6** *Given* the keyboard, *when* Backspace, Space, Enter, Tab, and Esc
+- **AC-3.3** *Given* the main layout, *when* each punctuation key
+  `[`, `]`, `\`, `;`, `'`, `,`, `.`, `/` is tapped, *then* the corresponding
+  character is inserted.
+- **AC-3.4** *Given* the layout with Shift active (OneShot or Latched), *when*
+  number and punctuation keys are tapped, *then* the shifted forms are inserted:
+  `! @ # $ % ^ & * ( ) _ + { } | : " < > ?`.
+- **AC-3.5** The left column is, from top to bottom: `Esc`, `Tab`, `Caps`,
+  `Shift`, `Ctrl`.
+- **AC-3.6** The top row ends with `Backspace`, and the home row ends with
+  `Enter`.
+- **AC-3.7** *Given* the keyboard, *when* Backspace, Space, Enter, Tab, and Esc
   are tapped, *then* each performs exactly one corresponding action in the
   focused app.
-- **AC-3.7** The symbols layer's exact key arrangement is defined by the design
-  spec (T-08), but must contain at minimum: `` ` ~ ! @ # $ % ^ & * ( ) - _ = +
-  [ ] { } \ | ; : ' " , . < > / ? ``.
-- **AC-3.8** *Given* any Shift state, *when* the layer is switched, *then* Shift
-  resets to Off and Caps is preserved (ADR-010).
+- **AC-3.8** *Given* the classic layout, *when* `Sym` is tapped, *then* the
+  special-character layout opens; *when* `ABC` is tapped, *then* the classic
+  layout returns.
+- **AC-3.9** The special-character layout includes at minimum:
+  ``~ ` | • √ π ÷ × € £ ^ ° © ® ✓ ¢ § µ ¶ ¥ ≤ ≥ ≠ ≈``. The number row
+  remains visible on the classic layout.
+- **AC-3.10** *Given* any Shift/Ctrl/Alt/Super state, *when* the layout is
+  switched, *then* sticky modifiers reset to Off and Caps is preserved.
 
 ### FR-4 — Modifiers and sticky behavior (M)
 
@@ -119,8 +125,6 @@ distinguishable.
   shortcut, *when* injected, *then* the compositor may consume it instead of the
   target app; this limitation is documented and must not be reported as a bug in
   key injection.
-- **AC-4.8** *Given* any Shift state, *when* the layer is switched (Letters ↔
-  Symbols), *then* Shift resets to Off and Caps is preserved (ADR-010).
 
 ### FR-5 — Shift + Caps Lock interaction (M)
 
@@ -377,7 +381,7 @@ restores the saved content only when it is safe to do so.
 |---|---|---|---|
 | E-1 | Caps on + Shift on + letter | Lowercase (XOR); Shift clears, Caps stays | AC-5.4 |
 | E-2 | Caps on + digit/punctuation | Unchanged output | AC-5.5 |
-| E-3 | Symbols layer + Shift | Shifted symbol variant from FR-3 set | AC-3.4/3.5 |
+| E-3 | Classic layout + Shift | Shifted symbol variant from FR-3 set | AC-3.4 |
 | E-4 | Latched modifier then hide | Release all; no stuck key | AC-4.5/6.1 |
 | E-5 | Quit while modifier latched | Release all, destroy device | AC-6.4/15.3 |
 | E-6 | Physical Caps changes while open | Documented desync unless T-02 proves sync; no crash | FR-5.7, T-02 |
@@ -506,7 +510,7 @@ Unresolved at draft time and mandatory at G1:
    Unicode (FR-10.6).
 2. **Q8 X11 scope.** ADR-002 includes X11 hints; this document keeps X11 out of
    v1 scope (NFR-1). Decide whether the fallback ships at all.
-3. **Q9 Caps placement.** Main layer vs symbols layer within the 1/8-screen
+3. **Q9 Caps placement.** Left home-row column within the 1/8-screen
    budget; design decides but Caps must be reachable (FR-5).
 4. **Startup metric.** ADR-001 cites <200 ms; this document requires ≤300 ms
    median with 200 ms as stretch. CTO confirms the binding number.

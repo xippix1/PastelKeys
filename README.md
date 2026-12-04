@@ -30,15 +30,38 @@ This applies to:
 - **Alt**
 - **Super**
 
-Sticky modifiers are cleared when the keyboard is hidden, when the layer changes, or when you use **Reset modifiers** from the tray menu.
+Sticky modifiers are cleared when the keyboard is hidden, when you switch layouts, or when you use **Reset modifiers** from the tray menu.
 
-## Keyboard layers
+## Keyboard layout
 
-- **Letters**: QWERTY, punctuation, Shift/Ctrl/Alt/Super/Caps, Backspace, Enter, Tab, Space, Hide
-- **Numbers**: digits and common symbols
-- **Symbols**: extended symbols plus `Esc`
+PastelKeys has two five-row layouts. The **Sym** key on the bottom row opens the
+special-character layout, and **ABC** returns to the classic layout.
 
-Use the layer key on the bottom row to cycle: `123 → #+= → ABC`.
+Classic QWERTY:
+
+```text
+Esc  1 2 3 4 5 6 7 8 9 0 - =        Backspace
+Tab   q w e r t y u i o p [ ] \
+Caps   a s d f g h j k l ; '         Enter
+Shift   z x c v b n m , . /          Shift
+Ctrl Super Alt    Space    Alt Super Ctrl Sym Hide
+```
+
+Special characters:
+
+```text
+Esc  ~ ` | • √ π ÷ × € £ ^ °        Backspace
+Tab  = + % © ® ✓ ¢ § µ ¶ ¥ \ /
+Caps  { } < > ≤ ≥ ≠ ≈ [ ] ?          Enter
+Shift  ; : ' " , . ! @ # $           Shift
+Ctrl Super Alt    Space    Alt Super Ctrl ABC Hide
+```
+
+Numbers are always on the classic top row. Shifted symbols such as `!`, `@`, `#`,
+`{`, `}`, `|`, `:`, `"`, `<`, `>`, and `?` are produced with Shift.
+
+**Super** is the Windows/Logo/Command key. On KDE it is commonly used for
+launcher and compositor shortcuts such as `Super+Space`.
 
 ## Tray controls
 
